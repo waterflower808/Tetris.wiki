@@ -41,7 +41,6 @@ def drawSquare(painter, x, y, val, s):
 기존의 도형은 4칸이 하나의 블록으로 구성되어있지만 
 새로운 도형은 5칸이 하나의 블록으로 구성 되어 있기 때문에 도형 회전 코드를 수정합니다.
 
-해당 위치 : model.py 파일의  def getRotatedOffsets(self, direction):
  def __init__(self, shape=0):
         self.shape = shape
 

@@ -42,7 +42,28 @@ def drawSquare(painter, x, y, val, s):
 새로운 도형은 5칸이 하나의 블록으로 구성 되어 있기 때문에 도형 회전 코드를 수정합니다.
 
 해당 위치 : model.py 파일의  def getRotatedOffsets(self, direction):
-        
+ def __init__(self, shape=0):
+        self.shape = shape
+
+    def getRotatedOffsets(self, direction):
+        tmpCoords = Shape.shapeCoord[self.shape]
+        if direction == 0 or self.shape == Shape.shapeT:
+            return ((x, y) for x, y in tmpCoords)
+
+        if direction == 1:
+            return ((-y, x) for x, y in tmpCoords)
+
+        if direction == 2:
+            if self.shape in (Shape.shapeI, Shape.shapeS):
+                return ((x, y) for x, y in tmpCoords)
+            else:
+                return ((-x, -y) for x, y in tmpCoords)
+
+        if direction == 3:
+            if self.shape in (Shape.shapeI, Shape.shapeS):
+                return ((-y, x) for x, y in tmpCoords)
+            else:
+                return ((y, -x) for x, y in tmpCoords)       
 
 ## 키 변경
 도형을 밑으로 DROP하는키가 SPACE에서 ↓로 도형회전 키 ↑에서 SPACE로 변경하여 조작의 편의성 개선 

@@ -2,7 +2,7 @@ this project based on https://github.com/LoveDaisy/tetris_game
 
 # 추가 및 변경 사항
 ## 5개의 도형으로 변환
-shapeCoord에 정의된 2차원의 좌표 하나의 칸으로 이루오록으을, 4개의 칸에서 5개의 칸이 하나의 블록으로 이루어진 배열로 변환하였습니다.
+shapeCoord에 정의된 2차원의 좌표 하나의 칸으로 이루어진 블록을, 4개의 칸에서 5개의 칸이 하나의 블록으로 이루어진 배열로 변환하였습니다.
 
     shapeCoord = (
         ((0, 0), (0, 0), (0, 0), (0, 0)),
